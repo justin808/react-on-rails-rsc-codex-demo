@@ -1,0 +1,38 @@
+# Note: Restart bin/shakapacker-dev-server after editing this file.
+
+default: &default
+  source_path: app/javascript
+  source_entry_path: packs
+  public_root_path: public
+  public_output_path: packs
+  private_output_path: ssr-generated
+
+  javascript_transpiler: swc
+  cache_path: tmp/cache/shakapacker
+  webpack_compile_output: false
+  additional_paths: []
+  cache_manifest: false
+  nested_entries: true
+  extract_css: true
+
+development:
+  <<: *default
+  compile: true
+  dev_server:
+    host: localhost
+    port: 3035
+    hmr: true
+    pretty: true
+    compress: true
+    allowed_hosts: all
+    headers:
+      'Access-Control-Allow-Origin': '*'
+
+test:
+  <<: *default
+  compile: true
+
+production:
+  <<: *default
+  compile: false
+  cache_manifest: true
